@@ -1,0 +1,8 @@
+<article class="product-card">
+  <a class="product-photo" href="/products/<%= product.id %>" aria-label="View <%= product.name %>">
+    <img src="<%= product.image %>" alt="<%= product.name %> — front view" loading="lazy" width="480" height="600">
+    <span class="product-number"><%= String(product.id).padStart(2,'0') %> / WMTB</span><span class="product-view">EXPLORE ↗</span>
+  </a>
+  <div class="product-meta"><div><p class="eyebrow"><%= product.category %> BOXER</p><a href="/products/<%= product.id %>"><h3><%= product.name %></h3></a></div><span><%= money(product.price) %></span></div>
+  <a class="product-select" href="/products/<%= product.id %>">Choose your size <span>+</span></a>
+</article>

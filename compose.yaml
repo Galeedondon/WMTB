@@ -1,0 +1,32 @@
+name: wmtb
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: wmtb
+      POSTGRES_USER: wmtb
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-wmtb_local}
+    ports:
+      - "127.0.0.1:55439:5432"
+    volumes:
+      - wmtb_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wmtb -d wmtb"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      DATABASE_URL: postgresql://wmtb:${POSTGRES_PASSWORD:-wmtb_local}@db:5432/wmtb
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env before starting Compose}
+      # Local HTTP preview; use production + HTTPS with COOKIE_SECURE=true when deployed.
+      NODE_ENV: development
+      HOST: 0.0.0.0
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  wmtb_pg:

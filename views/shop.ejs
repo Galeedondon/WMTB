@@ -1,0 +1,9 @@
+<%- include('partials/head') %>
+<section class="page-intro section"><p class="eyebrow">THE EVERYDAY COLLECTION / WMTB</p><div class="intro-row"><h1 class="display-title">GOOD DAYS.<br><span class="outline-text">GREAT BASICS.</span></h1><p>Find your everyday favourite.<br>Woven or knit. Always your own.</p></div></section>
+<section class="section shop-section">
+  <form class="shop-toolbar" method="get" action="/shop" role="search"><div class="category-tabs"><a href="/shop" <%= !category ? 'aria-current=page' : '' %>>All boxers <span>08</span></a><a href="/shop?category=woven" <%= category==='woven' ? 'aria-current=page' : '' %>>Woven</a><a href="/shop?category=knit" <%= category==='knit' ? 'aria-current=page' : '' %>>Knit</a></div><div class="shop-filters"><input type="hidden" name="category" value="<%= category %>"><label class="sr-only" for="search">Search products</label><input id="search" type="search" name="q" value="<%= search %>" placeholder="Find your favourite" maxlength="100"><label class="sr-only" for="sort">Sort products</label><select id="sort" name="sort"><option value="featured" <%= sort==='featured'?'selected':'' %>>Featured</option><option value="price-asc" <%= sort==='price-asc'?'selected':'' %>>Price: low to high</option><option value="price-desc" <%= sort==='price-desc'?'selected':'' %>>Price: high to low</option></select><button type="submit" class="small-button">APPLY ↗</button></div></form>
+  <p class="results-count"><%= String(products.length).padStart(2,'0') %> PIECES TO MAKE YOUR OWN</p>
+  <div class="product-grid"><% for (const product of products) { %><%- include('partials/card',{product}) %><% } %></div>
+  <% if (!products.length) { %><div class="empty-state"><h2>No matches this time.</h2><p>Try another name or explore the full collection.</p><a class="button button-dark" href="/shop">VIEW ALL BOXERS ↗</a></div><% } %>
+</section>
+<%- include('partials/footer') %>

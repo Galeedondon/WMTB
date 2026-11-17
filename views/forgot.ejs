@@ -1,0 +1,3 @@
+<%- include('partials/head') %>
+<section class="section narrow-page"><p class="eyebrow">LET’S GET YOU BACK IN</p><h1>Forgot your<br>password?</h1><p class="muted">Enter the email address associated with your account.</p><form data-api="/api/auth/forgot"><label>Email address<input type="email" name="email" autocomplete="email" required maxlength="254"></label><button class="button button-dark full" type="submit">REQUEST RESET LINK <span>↗</span></button><p class="form-status" role="status"></p><a id="reset-preview" hidden>Local preview: open your reset link ↗</a></form><a class="underlined" href="/account">← BACK TO SIGN IN</a></section>
+<%- include('partials/footer') %>

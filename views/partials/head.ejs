@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Watch My Tempting Boxer. Explore the original WMTB collection, stories and everyday essentials.">
+  <meta name="csrf-token" content="<%= csrf %>">
+  <meta name="theme-color" content="#111111">
+  <title><%= title %> — WMTB</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/mark.svg">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/brand.css">
+  <% if(path === '/') { %><link rel="stylesheet" href="/assets/home.css"><script type="module" src="/assets/home.js"></script><% } %>
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="announcement">WATCH MY TEMPTING BOXER <span>Independent spirit. Everyday comfort.</span> EST. 2017</div>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="WMTB home"><img src="/assets/brand/logo.svg" width="320" height="100" alt="WMTB — Watch My Tempting Boxer"></a>
+  <nav class="desktop-nav" aria-label="Main navigation">
+    <% for (const [href,label] of [['/','HOME'],['/shop','SHOP'],['/story','OUR STORY'],['/journal','BLOG'],['/service','CUSTOMER SERVICE']]) { %>
+    <a href="<%= href %>" <% if(path === href || (href === '/shop' && path.startsWith('/products/'))) { %>aria-current="page"<% } %>><%= label %></a>
+    <% } %>
+  </nav>
+  <div class="header-actions">
+    <a class="icon-button account-link" href="/account" aria-label="<%= user ? 'Your account' : 'Sign in' %>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></a>
+    <button class="bag-button" data-open-bag aria-label="Open shopping bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg><span class="bag-label">BAG</span><span class="bag-count" data-bag-count><%= cart.count %></span></button>
+    <button class="icon-button menu-button" data-menu aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+  <a href="/">Home</a><a href="/shop">Shop</a><a href="/story">Our story</a><a href="/journal">Blog</a><a href="/service">Customer service</a><a href="/account">Your account</a>
+</nav>
+<main id="main">

@@ -1,0 +1,17 @@
+</main>
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand"><a href="/" aria-label="WMTB home"><img src="/assets/brand/logo-light.svg" width="320" height="100" alt="WMTB — Watch My Tempting Boxer"></a><p>WATCH MY TEMPTING BOXER<br>Wear your own story.</p><div class="social-links"><a href="https://www.instagram.com/watchmytemptingboxer/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.facebook.com/Watch-My-Tempting-Boxer-1775801842732634/" target="_blank" rel="noopener noreferrer">Facebook ↗</a></div></div>
+    <div class="footer-links"><p class="eyebrow">HERE TO HELP</p><a href="/service#returns">Returns & refunds</a><a href="/service#shipping">Shipping & delivery</a><a href="/service#payment">Payment</a><a href="/service#contact">Contact us</a></div>
+    <div class="newsletter"><p class="eyebrow">THE GOOD STUFF, FIRST.</p><p>New arrivals, fresh stories and a little inspiration.<br>Join our mailing list.</p><form data-api="/api/subscribe" class="subscribe-form"><label class="sr-only" for="newsletter-email">Email address</label><div class="input-line"><input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required maxlength="254"><button type="submit" aria-label="Subscribe">↗</button></div><p class="form-status" role="status"></p></form></div>
+  </div>
+  <div class="footer-bottom"><span>© <%= new Date().getFullYear() %> WMTB. All rights reserved.</span><span>200 Zhongbei Road · Taoyuan, Taiwan</span><a href="#main">BACK TO TOP ↑</a></div>
+</footer>
+<dialog class="bag-dialog" id="bag-dialog" aria-labelledby="bag-title">
+  <div class="bag-heading"><div><p class="eyebrow">YOUR DAILY ESSENTIALS</p><h2 id="bag-title">Shopping bag <span data-bag-count><%= cart.count %></span></h2></div><button class="icon-button" data-close-bag aria-label="Close shopping bag">✕</button></div>
+  <div id="bag-items" class="bag-items"></div>
+  <div class="bag-summary"><div><span>Subtotal</span><strong id="bag-total"><%= money(cart.total) %></strong></div><p class="muted">Prices in TWD. No online payment will be collected.</p><a class="button button-dark full" href="/checkout" id="bag-checkout">CONTINUE TO CHECKOUT <span>↗</span></a><button class="text-button" data-close-bag>Continue exploring</button></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

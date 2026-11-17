@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+config.yml
+config.yaml
+.cloudflared/
+.local/
+test-results/
+*.log
