@@ -8,3 +8,5 @@ config.yaml
 .local/
 test-results/
 *.log
+
+_site/

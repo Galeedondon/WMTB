@@ -1,5 +1,23 @@
 # WMTB · Node.js / PostgreSQL
 
+## 公開靜態網站（GitHub Pages）
+
+網站：**https://galeedondon.github.io/WMTB/**
+
+GitHub Pages 使用 `.github/workflows/pages.yml`，每次推送至 `main` 時，會以 Node.js 24 執行 `scripts/build-static.mjs`、檢查內部連結及 JavaScript 語法，再發布 `_site/`。可在 Actions 手動執行。Pages 的 Source 應設為 **GitHub Actions**；無需資料庫、密碼或額外部署金鑰。
+
+靜態版保留原始 EJS 版型、八件商品、搜尋與分類、商品圖片、尺寸表、品牌故事、部落格和影片。購物袋僅為展示，儲存在目前瀏覽器的 localStorage；不建立訂單、不登入、不付款、不寄送資料。會員、密碼重設與結帳網址會顯示展示版說明；客服留言及電子報表單不收集資料。商品資料使用與初始種子相同的展示內容；若要更新靜態商品，請修改匯出程式中的 products。
+
+本機產生靜態檔：
+
+```sh
+npm ci
+node scripts/build-static.mjs
+```
+
+預設資源前綴為 `/WMTB`；部署到其他路徑時設定 `BASE_PATH`。請以 HTTP 靜態伺服器預覽，並將 `_site` 掛在對應路徑。產物包含必要的前端與媒體檔，不發布 `server/`、環境設定或資料庫。原本 Node.js / PostgreSQL 版本的啟動方式與功能如下。
+
+
 原本的 WMTB 多媒體商店已重建為 **Node.js 24 + Express 5 + EJS + PostgreSQL 17（pg）**。前端由 Node.js 伺服器產生 HTML，搭配原生 JavaScript ES modules 與 CSS；不再依賴 jQuery、Bootstrap 或第三方影片背景服務。這種架構不需要額外前端 build。
 
 保留原本黑白、薄荷綠、商品圖、人物照片及影片，重新整理響應式排版、導覽、商品瀏覽和會員流程。新版 WMTB 使用自行繪製的 SVG 字標與編輯式標題。資料夾已移除舊 HTML、jQuery／Bootstrap 範例、未使用的字體與素材；實際網站由 `views/`、`public/`、`server/` 提供，舊網址仍會導向對應的新頁面。
